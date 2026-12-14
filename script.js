@@ -140,8 +140,9 @@
          });
 
      if (error) {
-         return pesan("Login gagal: " + error.message);
-     }
+    console.log("DETAIL LOGIN:", error);
+    return pesan("Login gagal: " + error.message);
+}
 
      const roleDatabase =
          data.user.app_metadata?.role || "mahasiswa";
