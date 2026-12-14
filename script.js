@@ -82,6 +82,46 @@ function acakKataLucu() {
     `;
 }
 
+// WIDGET LUCU & RINGKAS DI SIDEBAR LECORA 🎀
+const daftarMoodSidebar = [
+    "Fokus dikit, rebahan secukupnya ✨",
+    "Siap capcus kelas, jangan lupa bawa tumbler 💧",
+    "Mode manis & anti panik hari ini 🍓",
+    "Satu tugas selesai = satu bintang 🌸"
+];
+
+function renderSidebarWidget() {
+    const sidebar = document.querySelector(".sidebar");
+    const sidebarBottom = document.querySelector(".sidebar-bottom");
+    if (!sidebar || !sidebarBottom || document.getElementById("lecora-sidebar-widget")) return;
+
+    const widget = document.createElement("div");
+    widget.id = "lecora-sidebar-widget";
+    widget.className = "menu-card";
+    widget.style.padding = "12px";
+    widget.style.textAlign = "center";
+    widget.style.marginTop = "4px";
+    widget.innerHTML = `
+        <div style="font-size:1.15rem; margin-bottom:2px;">🎀🍓🌷</div>
+        <p style="font-size:0.78rem; font-weight:700; color:#c4437c; margin-bottom:4px;">MPI 3E VIBE CHECK</p>
+        <p id="sidebar-mood-teks" style="font-size:0.78rem; color:#705564; margin-bottom:8px;">
+            Fokus dikit, rebahan secukupnya ✨
+        </p>
+        <button type="button" onclick="gantiMoodSidebar()" style="margin-top:0; font-size:0.76rem; padding:5px 10px;">
+            💗 Cek Mood
+        </button>
+    `;
+
+    sidebar.insertBefore(widget, sidebarBottom);
+}
+
+function gantiMoodSidebar() {
+    const el = document.getElementById("sidebar-mood-teks");
+    if (!el) return;
+    const next = daftarMoodSidebar[Math.floor(Math.random() * daftarMoodSidebar.length)];
+    el.textContent = next;
+}
+
 async function muatDataDariSupabase() {
     const { data: dataJadwal, error: errJadwal } = await supabaseClient
         .from("jadwal_kuliah")
@@ -502,6 +542,7 @@ function bukaDashboard(halaman) {
     document.querySelector(".app").style.display = "flex";
 
     buatElemenLucuBawah();
+    renderSidebarWidget();
 
     const halamanValid =
         halaman === "admin" && (!penggunaAktif || penggunaAktif.role !== "Admin")
