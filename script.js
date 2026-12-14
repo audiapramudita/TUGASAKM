@@ -2,14 +2,85 @@
 // LECORA 🎀
 // ===================================
 
-// KONFIGURASI SUPABASE (PROJECT BARU)
-const SUPABASE_URL = "https://wacpripfslbuthebwwfu.supabase.co";
+// KONFIGURASI SUPABASE
+const SUPABASE_URL = "https://mlurmdcnxmwyhtwgekyl.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_ewtBg5IFZBmsc26KzpVZrQ_vfYa92UD";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 // DATA JADWAL & NOTIFIKASI DARI SUPABASE
 let jadwalKuliah = [];
 let daftarNotifikasi = [];
+
+// KONTEN LUCU UNTUK AREA KOSONG DI BAGIAN BAWAH
+const daftarKataLucu = [
+    {
+        emoji: "🎀🧋",
+        judul: "Pojok Santai MPI 3E",
+        teks: "Tetap semangat kuliahnya ya! Jangan lupa minum air putih biar otak nggak ngelag pas dosen lagi ngejelasin 💧📚"
+    },
+    {
+        emoji: "🌷🍓",
+        judul: "Mode Pejuang SKS",
+        teks: "Pelan-pelan aja jalannya, yang penting tetap jalan terus dan nggak lupa istirahat bentar kalau mulai pusing 🧸✨"
+    },
+    {
+        emoji: "🌸📝",
+        judul: "Catatan Anti Lupa",
+        teks: "Jadwal boleh rapi, tapi kalau tugas numpuk jangan di-ghosting ya—ajak ngobrol pelan-pelan 🍓💻"
+    },
+    {
+        emoji: "🧸💗",
+        judul: "Semangat Hari Ini",
+        teks: "Semoga hari ini dosennya ramah, ruangannya adem, dan pulangnya nggak kehujanan 🌸🌈"
+    }
+];
+
+function buatElemenLucuBawah() {
+    const halamanMahasiswa = document.getElementById("halaman-mahasiswa");
+    if (halamanMahasiswa && !document.getElementById("lecora-fun-box")) {
+        const awal = daftarKataLucu[new Date().getDate() % daftarKataLucu.length];
+        const funBox = document.createElement("div");
+        funBox.id = "lecora-fun-box";
+        funBox.className = "menu-card";
+        funBox.style.marginTop = "22px";
+        funBox.style.textAlign = "center";
+        funBox.innerHTML = `
+            <div style="font-size:1.5rem; margin-bottom:4px;">${awal.emoji}</div>
+            <h3 style="margin-bottom:4px;">${awal.judul}</h3>
+            <p style="margin-bottom:10px;">${awal.teks}</p>
+            <button type="button" onclick="acakKataLucu()">🎲 Ganti Kata Semangat</button>
+        `;
+        halamanMahasiswa.appendChild(funBox);
+    }
+
+    const halamanProfil = document.getElementById("halaman-profil");
+    if (halamanProfil && !document.getElementById("lecora-profil-fun")) {
+        const profilFun = document.createElement("div");
+        profilFun.id = "lecora-profil-fun";
+        profilFun.className = "menu-card";
+        profilFun.style.marginTop = "16px";
+        profilFun.style.maxWidth = "640px";
+        profilFun.style.textAlign = "center";
+        profilFun.innerHTML = `
+            <p style="font-size:1.25rem; margin-bottom:4px;">🎀 🌸 🍓 🧸</p>
+            <p style="font-weight:600; color:#2f1e27;">Warga Resmi Kelas MPI 3E</p>
+            <p>Kalau jadwal berubah, tenangkan diri dulu—lalu cek notifikasi 💗</p>
+        `;
+        halamanProfil.appendChild(profilFun);
+    }
+}
+
+function acakKataLucu() {
+    const funBox = document.getElementById("lecora-fun-box");
+    if (!funBox) return;
+    const item = daftarKataLucu[Math.floor(Math.random() * daftarKataLucu.length)];
+    funBox.innerHTML = `
+        <div style="font-size:1.5rem; margin-bottom:4px;">${item.emoji}</div>
+        <h3 style="margin-bottom:4px;">${item.judul}</h3>
+        <p style="margin-bottom:10px;">${item.teks}</p>
+        <button type="button" onclick="acakKataLucu()">🎲 Ganti Kata Semangat</button>
+    `;
+}
 
 async function muatDataDariSupabase() {
     const { data: dataJadwal, error: errJadwal } = await supabaseClient
@@ -47,8 +118,30 @@ async function muatDataDariSupabase() {
     hitungJadwalHariIni();
 }
 
+// ATUR TAMPILAN MENU BERDASARKAN ROLE
+function sinkronkanMenuRole() {
+    const isAdmin = penggunaAktif && penggunaAktif.role === "Admin";
+    const tombolMenu = document.querySelectorAll(".nav-button");
+
+    // tombolMenu[0] = Dashboard Mahasiswa, tombolMenu[1] = Dashboard Admin
+    if (tombolMenu[1]) {
+        tombolMenu[1].style.display = isAdmin ? "block" : "none";
+    }
+}
+
 // PINDAH HALAMAN SIDEBAR
 function tampilkanHalaman(halaman, tombol) {
+    const isAdmin = penggunaAktif && penggunaAktif.role === "Admin";
+
+    sinkronkanMenuRole();
+
+    // Blokir akses Dashboard Admin untuk selain Admin
+    if (halaman === "admin" && !isAdmin) {
+        halaman = "mahasiswa";
+        tombol = document.querySelectorAll(".nav-button")[0] || null;
+        alert("Dashboard Admin khusus untuk akun Admin ya 🎀");
+    }
+
     document.getElementById("halaman-profil").style.display =
         halaman === "profil" ? "block" : "none";
 
@@ -56,7 +149,7 @@ function tampilkanHalaman(halaman, tombol) {
         halaman === "mahasiswa" ? "block" : "none";
 
     document.getElementById("halaman-admin").style.display =
-        halaman === "admin" ? "block" : "none";
+        halaman === "admin" && isAdmin ? "block" : "none";
 
     document.querySelectorAll(".nav-button").forEach(button => {
         button.classList.remove("active");
@@ -66,18 +159,17 @@ function tampilkanHalaman(halaman, tombol) {
         tombol.classList.add("active");
     } else if (halaman === "mahasiswa") {
         document.querySelectorAll(".nav-button")[0].classList.add("active");
-    } else if (halaman === "admin") {
+    } else if (halaman === "admin" && isAdmin) {
         document.querySelectorAll(".nav-button")[1].classList.add("active");
     }
 }
 
 // RINGKASAN DASHBOARD
 function tampilkanRingkasan() {
-    document.getElementById("total-jadwal").textContent =
-        jadwalKuliah.length;
-
-    document.getElementById("total-notifikasi").textContent =
-        daftarNotifikasi.length;
+    const totalJadwal = document.getElementById("total-jadwal");
+    const totalNotif = document.getElementById("total-notifikasi");
+    if (totalJadwal) totalJadwal.textContent = jadwalKuliah.length;
+    if (totalNotif) totalNotif.textContent = daftarNotifikasi.length;
 }
 
 // HITUNG JADWAL HARI INI 🎀
@@ -115,7 +207,7 @@ function tampilkanJadwal() {
         if (jadwalHarian.length === 0) {
             isiJadwal = `
                 <p class="empty-schedule">
-                    Belum ada jadwal kuliah 🌷
+                    Belum ada jadwal kuliah 🌷 santai dulu ya~
                 </p>
             `;
         } else {
@@ -145,6 +237,7 @@ function tampilkanJadwal() {
 // TAMPILKAN JADWAL ADMIN
 function tampilkanJadwalAdmin() {
     const tempat = document.getElementById("admin-jadwal-list");
+    if (!tempat) return;
     tempat.innerHTML = "";
 
     if (jadwalKuliah.length === 0) {
@@ -200,6 +293,11 @@ function tampilkanNotifikasi() {
 document.getElementById("form-jadwal").addEventListener("submit", async function(event) {
     event.preventDefault();
 
+    if (!penggunaAktif || penggunaAktif.role !== "Admin") {
+        alert("Hanya Admin yang bisa menambahkan jadwal!");
+        return;
+    }
+
     const mataKuliah = document.getElementById("mata-kuliah").value.trim();
     const kelas = document.getElementById("nama-kelas").value.trim();
     const hari = document.getElementById("hari").value;
@@ -228,6 +326,11 @@ document.getElementById("form-jadwal").addEventListener("submit", async function
 
 // EDIT JADWAL DI SUPABASE + KIRIM NOTIFIKASI
 async function editJadwal(id) {
+    if (!penggunaAktif || penggunaAktif.role !== "Admin") {
+        alert("Hanya Admin yang bisa mengedit jadwal!");
+        return;
+    }
+
     const jadwal = jadwalKuliah.find(item => item.id === id);
     if (!jadwal) return;
 
@@ -267,6 +370,11 @@ async function editJadwal(id) {
 
 // HAPUS JADWAL DI SUPABASE
 async function hapusJadwal(id) {
+    if (!penggunaAktif || penggunaAktif.role !== "Admin") {
+        alert("Hanya Admin yang bisa menghapus jadwal!");
+        return;
+    }
+
     const yakin = confirm("Yakin ingin menghapus jadwal ini?");
     if (!yakin) return;
 
@@ -393,7 +501,14 @@ function bukaDashboard(halaman) {
     document.getElementById("halaman-daftar").style.display = "none";
     document.querySelector(".app").style.display = "flex";
 
-    tampilkanHalaman(halaman);
+    buatElemenLucuBawah();
+
+    const halamanValid =
+        halaman === "admin" && (!penggunaAktif || penggunaAktif.role !== "Admin")
+            ? "mahasiswa"
+            : halaman;
+
+    tampilkanHalaman(halamanValid);
 
     const sapaan = document.getElementById("sapaan-pengguna");
     if (sapaan && penggunaAktif) {
