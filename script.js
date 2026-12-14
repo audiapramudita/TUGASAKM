@@ -3,7 +3,7 @@
 // ===================================
 
 // KONFIGURASI SUPABASE
-const SUPABASE_URL = "https://mlurmdcnxmwyhtwgekyl.supabase.co";
+const SUPABASE_URL = "https://wacpripfslbuthebwwfu.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_ewtBg5IFZBmsc26KzpVZrQ_vfYa92UD";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
