@@ -580,6 +580,17 @@ document.getElementById("form-login").addEventListener("submit", async function(
     }
 
     if (role === "mahasiswa") {
+        if (email === AKUN_DEMO_MAHASISWA.email && password === AKUN_DEMO_MAHASISWA.password) {
+            penggunaAktif = {
+                nama: AKUN_DEMO_MAHASISWA.nama,
+                email: AKUN_DEMO_MAHASISWA.email,
+                role: AKUN_DEMO_MAHASISWA.role
+            };
+            bukaDashboard("mahasiswa");
+            alert("Masuk ke akun demo mahasiswa! 💗");
+            return;
+        }
+
         tombolLogin.disabled = true;
         tombolLogin.textContent = "MEMERIKSA AKUN...";
 
@@ -762,3 +773,43 @@ if (penggunaAktif) {
 
     bukaDashboard(halamanTerakhir);
 }
+
+
+// ===================================
+// AKUN DEMO LECORA 🎀
+// ===================================
+const AKUN_DEMO_MAHASISWA = {
+    nama: "Demo",
+    email: "demo.mpi3e@lecora.com",
+    password: "demo123",
+    role: "Mahasiswa"
+};
+
+function isiAkunDemo() {
+    const emailInput = document.getElementById("email-login");
+    const passwordInput = document.getElementById("password-login");
+    const roleSelect = document.getElementById("role-login");
+
+    if (emailInput) emailInput.value = AKUN_DEMO_MAHASISWA.email;
+    if (passwordInput) passwordInput.value = AKUN_DEMO_MAHASISWA.password;
+    if (roleSelect) roleSelect.value = "mahasiswa";
+}
+
+function renderTombolAkunDemo() {
+    const formLogin = document.getElementById("form-login");
+    if (!formLogin || document.getElementById("btn-akun-demo")) return;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "btn-akun-demo";
+    btn.textContent = "✨ Isi Akun Demo Mahasiswa";
+    btn.style.background = "#ffeef5";
+    btn.style.color = "#c4437c";
+    btn.style.border = "1.5px solid #f5d6e4";
+    btn.style.marginTop = "4px";
+    btn.onclick = isiAkunDemo;
+
+    formLogin.appendChild(btn);
+}
+
+renderTombolAkunDemo();
