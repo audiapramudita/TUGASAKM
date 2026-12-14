@@ -13,75 +13,105 @@
 <body>
     <!-- HALAMAN LOGIN -->
     <section id="halaman-login">
-        <div class="auth-card">
-            <h1>LECORA 🎀</h1>
-            <p class="auth-subtitle">Portal Jadwal &amp; Pemberitahuan Kuliah MPI 3E</p>
+        <div class="auth-split">
+            <div class="auth-left">
+                <span class="auth-badge">MPI 3E • SCHEDULE HUB</span>
+                <h1>LECORA 🎀</h1>
+                <p class="auth-welcome-text">
+                    Selamat datang di portal jadwal kuliah &amp; pemberitahuan kelas MPI 3E. Cek jadwal mingguan, jadwal hari ini, dan info perubahan kelas dalam satu tempat yang rapi.
+                </p>
+                <ul class="auth-highlights">
+                    <li>📅 Jadwal kuliah mingguan terstruktur per hari</li>
+                    <li>🔔 Pemberitahuan update &amp; perubahan jadwal</li>
+                    <li>🕒 Jam digital &amp; kalender bulanan aktif</li>
+                </ul>
+            </div>
 
-            <form id="form-login">
-                <div>
-                    <label for="email-login">Email</label>
-                    <input type="email" id="email-login" placeholder="nama@email.com" required />
-                </div>
+            <div class="auth-right">
+                <h2>Masuk Akun 💗</h2>
+                <p class="auth-subtitle">Silakan masuk menggunakan akun terdaftar</p>
 
-                <div>
-                    <label for="password-login">Password</label>
-                    <input type="password" id="password-login" placeholder="Masukkan password" required />
-                </div>
+                <form id="form-login">
+                    <div>
+                        <label for="email-login">Email</label>
+                        <input type="email" id="email-login" placeholder="nama@email.com" required />
+                    </div>
 
-                <div>
-                    <label for="role-login">Masuk Sebagai</label>
-                    <select id="role-login">
-                        <option value="mahasiswa">Mahasiswa</option>
-                        <option value="admin">Admin</option>
-                    </select>
-                </div>
+                    <div>
+                        <label for="password-login">Password</label>
+                        <input type="password" id="password-login" placeholder="Masukkan password" required />
+                    </div>
 
-                <button type="submit">LOGIN 💗</button>
-            </form>
+                    <div>
+                        <label for="role-login">Masuk Sebagai</label>
+                        <select id="role-login">
+                            <option value="mahasiswa">Mahasiswa</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
 
-            <p style="margin-top:16px;">
-                Belum punya akun mahasiswa?
-                <a href="#" onclick="return tampilkanDaftar()">Daftar di sini</a>
-            </p>
+                    <button type="submit">LOGIN 💗</button>
+                </form>
+
+                <p class="auth-switch-text">
+                    Belum punya akun mahasiswa?
+                    <a href="#" onclick="return tampilkanDaftar()">Daftar di sini</a>
+                </p>
+            </div>
         </div>
     </section>
 
     <!-- HALAMAN DAFTAR MAHASISWA -->
     <section id="halaman-daftar" style="display: none;">
-        <div class="auth-card">
-            <h2>Daftar Akun Mahasiswa 🌷</h2>
-            <p class="auth-subtitle">Khusus Mahasiswa Kelas MPI 3E</p>
+        <div class="auth-split">
+            <div class="auth-left">
+                <span class="auth-badge">REGISTRASI MAHASISWA</span>
+                <h2>Gabung LECORA 🌷</h2>
+                <p class="auth-welcome-text">
+                    Daftarkan akun mahasiswa khusus kelas MPI 3E untuk mengakses jadwal kuliah mingguan dan pemberitahuan terbaru.
+                </p>
+                <ul class="auth-highlights">
+                    <li>👩‍🎓 Pilih nama sesuai daftar kelas MPI 3E</li>
+                    <li>🔐 Password minimal 6 karakter</li>
+                    <li>🎀 Terhubung langsung ke sistem jadwal</li>
+                </ul>
+            </div>
 
-            <form id="form-daftar">
-                <div>
-                    <label for="nama-daftar">Nama Lengkap</label>
-                    <select id="nama-daftar" required>
-                        <option value="">-- Pilih Nama Mahasiswa --</option>
-                    </select>
-                </div>
+            <div class="auth-right">
+                <h2>Daftar Akun 🌷</h2>
+                <p class="auth-subtitle">Khusus Mahasiswa Kelas MPI 3E</p>
 
-                <div>
-                    <label for="email-daftar">Email</label>
-                    <input type="email" id="email-daftar" placeholder="contoh@email.com" required />
-                </div>
+                <form id="form-daftar">
+                    <div>
+                        <label for="nama-daftar">Nama Lengkap</label>
+                        <select id="nama-daftar" required>
+                            <option value="">-- Pilih Nama Mahasiswa --</option>
+                        </select>
+                    </div>
 
-                <div>
-                    <label for="password-daftar">Password (min. 6 karakter)</label>
-                    <input type="password" id="password-daftar" placeholder="Buat password" required />
-                </div>
+                    <div>
+                        <label for="email-daftar">Email</label>
+                        <input type="email" id="email-daftar" placeholder="contoh@email.com" required />
+                    </div>
 
-                <div>
-                    <label for="konfirmasi-password">Konfirmasi Password</label>
-                    <input type="password" id="konfirmasi-password" placeholder="Ulangi password" required />
-                </div>
+                    <div>
+                        <label for="password-daftar">Password (min. 6 karakter)</label>
+                        <input type="password" id="password-daftar" placeholder="Buat password" required />
+                    </div>
 
-                <button type="submit">DAFTAR 💗</button>
-            </form>
+                    <div>
+                        <label for="konfirmasi-password">Konfirmasi Password</label>
+                        <input type="password" id="konfirmasi-password" placeholder="Ulangi password" required />
+                    </div>
 
-            <p style="margin-top:16px;">
-                Sudah punya akun?
-                <a href="#" onclick="tampilkanLogin(); return false;">Kembali ke Login</a>
-            </p>
+                    <button type="submit">DAFTAR 💗</button>
+                </form>
+
+                <p class="auth-switch-text">
+                    Sudah punya akun?
+                    <a href="#" onclick="tampilkanLogin(); return false;">Kembali ke Login</a>
+                </p>
+            </div>
         </div>
     </section>
 

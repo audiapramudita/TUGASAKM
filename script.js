@@ -537,9 +537,13 @@ function bukaDashboard(halaman) {
         JSON.stringify(penggunaAktif)
     );
 
-    document.getElementById("halaman-login").style.display = "none";
-    document.getElementById("halaman-daftar").style.display = "none";
-    document.querySelector(".app").style.display = "flex";
+    const halLogin = document.getElementById("halaman-login");
+    const halDaftar = document.getElementById("halaman-daftar");
+    const appEl = document.querySelector(".app");
+
+    if (halLogin) halLogin.style.display = "none";
+    if (halDaftar) halDaftar.style.display = "none";
+    if (appEl) appEl.style.display = "flex";
 
     buatElemenLucuBawah();
     renderSidebarWidget();
@@ -774,7 +778,6 @@ if (penggunaAktif) {
     bukaDashboard(halamanTerakhir);
 }
 
-
 // ===================================
 // AKUN DEMO LECORA 🎀
 // ===================================
@@ -794,22 +797,3 @@ function isiAkunDemo() {
     if (passwordInput) passwordInput.value = AKUN_DEMO_MAHASISWA.password;
     if (roleSelect) roleSelect.value = "mahasiswa";
 }
-
-function renderTombolAkunDemo() {
-    const formLogin = document.getElementById("form-login");
-    if (!formLogin || document.getElementById("btn-akun-demo")) return;
-
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.id = "btn-akun-demo";
-    btn.textContent = "✨ Isi Akun Demo Mahasiswa";
-    btn.style.background = "#ffeef5";
-    btn.style.color = "#c4437c";
-    btn.style.border = "1.5px solid #f5d6e4";
-    btn.style.marginTop = "4px";
-    btn.onclick = isiAkunDemo;
-
-    formLogin.appendChild(btn);
-}
-
-renderTombolAkunDemo();
