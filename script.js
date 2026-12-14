@@ -884,7 +884,12 @@
      if (error) {
          return pesan("Gagal memeriksa sesi: " + error.message);
      }
+if (error) {
+    console.error("ERROR PENDAFTARAN:", error);
+    return pesan("Pendaftaran gagal: " + error.message);
+}
 
+if (data.session) {
      if (data.session) {
 
          penggunaAktif = data.session.user;
