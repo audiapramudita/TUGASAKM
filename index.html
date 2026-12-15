@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -9,6 +10,31 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        .password-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .password-wrapper input {
+            width: 100%;
+            padding-right: 48px;
+            box-sizing: border-box;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #c77b9d;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 5px;
+        }
+    </style>
 </head>
 <body>
     <!-- HALAMAN LOGIN -->
@@ -39,7 +65,10 @@
 
                     <div>
                         <label for="password-login">Password</label>
-                        <input type="password" id="password-login" placeholder="Masukkan password" required />
+                        <div class="password-wrapper">
+                            <input type="password" id="password-login" placeholder="Masukkan password" required />
+                            <button type="button" class="toggle-password" onclick="togglePassword('password-login', this)" aria-label="Lihat password">👁</button>
+                        </div>
                     </div>
 
                     <div>
@@ -96,12 +125,18 @@
 
                     <div>
                         <label for="password-daftar">Password (min. 6 karakter)</label>
-                        <input type="password" id="password-daftar" placeholder="Buat password" required />
+                        <div class="password-wrapper">
+                            <input type="password" id="password-daftar" placeholder="Buat password" required />
+                            <button type="button" class="toggle-password" onclick="togglePassword('password-daftar', this)" aria-label="Lihat password">👁</button>
+                        </div>
                     </div>
 
                     <div>
                         <label for="konfirmasi-password">Konfirmasi Password</label>
-                        <input type="password" id="konfirmasi-password" placeholder="Ulangi password" required />
+                        <div class="password-wrapper">
+                            <input type="password" id="konfirmasi-password" placeholder="Ulangi password" required />
+                            <button type="button" class="toggle-password" onclick="togglePassword('konfirmasi-password', this)" aria-label="Lihat konfirmasi password">👁</button>
+                        </div>
                     </div>
 
                     <button type="submit">DAFTAR 💗</button>
@@ -247,6 +282,24 @@
         </main>
     </div>
 
+    <script>
+        function togglePassword(inputId, button) {
+            const input = document.getElementById(inputId);
+
+            if (input.type === "password") {
+                input.type = "text";
+                button.textContent = "🙈";
+                button.setAttribute("aria-label", "Sembunyikan password");
+            } else {
+                input.type = "password";
+                button.textContent = "👁";
+                button.setAttribute("aria-label", "Lihat password");
+            }
+        }
+    </script>
+
+    <script src="supabase.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
+```
