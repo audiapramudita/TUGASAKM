@@ -1,5 +1,6 @@
+
 /* ===================================
-   LECORA - STYLESHEET RAPI & CANTIK 🎀
+   LECORA - STYLESHEET 🎀
    =================================== */
 
 :root {
@@ -532,7 +533,7 @@ h2.section-title {
 }
 
 /* ===================================
-   SPLIT AUTH LAYOUT (KIRI INFO / KANAN FORM)
+   SPLIT AUTH LAYOUT
    =================================== */
 
 .auth-split {
@@ -547,8 +548,15 @@ h2.section-title {
     box-shadow: var(--shadow-soft);
 }
 
+/* PANEL KIRI - PINK SOFT SENADA DASHBOARD */
+
 .auth-left {
-    background: linear-gradient(155deg, #ffe3ef 0%, #ffd0e4 55%, #ffc2dc 100%);
+    background: linear-gradient(
+        160deg,
+        #fff8fb 0%,
+        #ffeef5 55%,
+        #fff5f9 100%
+    );
     padding: 36px 30px;
     display: flex;
     flex-direction: column;
